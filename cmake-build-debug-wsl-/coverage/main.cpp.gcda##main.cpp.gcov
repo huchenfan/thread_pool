@@ -1,0 +1,114 @@
+        -:    0:Source:/home/hu_chenfan/Programs/thread_pool/main.cpp
+        -:    0:Graph:/home/hu_chenfan/Programs/thread_pool/cmake-build-debug-wsl-/CMakeFiles/thread_pool.dir/main.cpp.gcno
+        -:    0:Data:/home/hu_chenfan/Programs/thread_pool/cmake-build-debug-wsl-/CMakeFiles/thread_pool.dir/main.cpp.gcda
+        -:    0:Runs:1
+        -:    1:#include <iostream>
+        -:    2:#include <thread>
+        -:    3:#include <chrono>
+        -:    4:#include <mutex>
+        -:    5:
+        -:    6:std::mutex mtx;
+        -:    7:
+function _Z6workeri called 3 returned 100% blocks executed 89%
+        3:    8:void worker(int id) {
+       18:    9:    for (int i = 0; i < 5; ++i) {
+        3:    9-block  0
+       18:    9-block  1
+branch  0 taken 15
+branch  1 taken 3 (fallthrough)
+        -:   10:        // 模拟工作
+       15:   11:        volatile long long x = 0;
+  5269626:   12:        for (int j = 0; j < 1000000; ++j) x += j;
+       15:   12-block  0
+  5269611:   12-block  1
+  5269626:   12-block  2
+branch  0 taken 5269611
+branch  1 taken 15 (fallthrough)
+        -:   13:
+        -:   14:        {
+       15:   15:            std::lock_guard<std::mutex> lock(mtx);
+       15:   15-block  0
+call    0 returned 15
+branch  1 taken 15 (fallthrough)
+branch  2 taken 0 (throw)
+       15:   16:            std::cout << "线程" << id << " 第" << i << "次循环\n";
+       15:   16-block  0
+call    0 returned 15
+branch  1 taken 15 (fallthrough)
+branch  2 taken 0 (throw)
+       15:   16-block  1
+call    3 returned 15
+branch  4 taken 15 (fallthrough)
+branch  5 taken 0 (throw)
+       15:   16-block  2
+call    6 returned 15
+branch  7 taken 15 (fallthrough)
+branch  8 taken 0 (throw)
+       15:   16-block  3
+call    9 returned 15
+branch 10 taken 15 (fallthrough)
+branch 11 taken 0 (throw)
+       15:   16-block  4
+call   12 returned 15
+branch 13 taken 15 (fallthrough)
+branch 14 taken 0 (throw)
+       15:   17:        }
+       15:   17-block  0
+call    0 returned 15
+    $$$$$:   17-block  1
+call    1 never executed
+        -:   18:
+        -:   19:        // 关键点：线程主动让出CPU（非必须，但演示调度）
+       15:   20:        std::this_thread::yield();
+call    0 returned 15
+        -:   21:    }
+        3:   22:}
+        3:   22-block  0
+        -:   23:
+function main called 1 returned 100% blocks executed 50%
+        1:   24:int main() {
+        1:   25:    std::thread t1(worker, 1);
+        1:   25-block  0
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+    $$$$$:   25-block  1
+        1:   26:    std::thread t2(worker, 2);
+        1:   26-block  0
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+    $$$$$:   26-block  1
+        1:   27:    std::thread t3(worker, 3);
+        1:   27-block  0
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+    $$$$$:   27-block  1
+        -:   28:
+        1:   29:    t1.join(); t2.join(); t3.join();
+        1:   29-block  0
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+        1:   29-block  1
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+        1:   29-block  2
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+        1:   30:}
+        1:   30-block  0
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+        1:   30-block  1
+    $$$$$:   30-block  2
+call    3 never executed
+    $$$$$:   30-block  3
+call    4 never executed
+    $$$$$:   30-block  4
+call    5 never executed
+        -:   31:
